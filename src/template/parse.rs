@@ -80,6 +80,8 @@ impl FromStr for Variable {
             "vram_usage" => Ok(Self::VramUsage),
             "dl_speed" => Ok(Self::DlSpeed),
             "ul_speed" => Ok(Self::UlSpeed),
+            "dl_bitrate" => Ok(Self::DlBitrate),
+            "ul_bitrate" => Ok(Self::UlBitrate),
             "pub_ipv4" => Ok(Self::PublicIpv4),
             "pub_ipv6" => Ok(Self::PublicIpv6),
             "npu_usage" => Ok(Self::NpuUsage),
@@ -153,5 +155,12 @@ mod test {
     fn parse_cpu_frequency() {
         let template = Template::from_str("{cpu_frequency}").unwrap();
         assert!(template.requires.contains(Variable::CpuFrequency));
+    }
+
+    #[test]
+    fn parse_bitrate() {
+        let template = Template::from_str("↓{dl_bitrate}Mbit/s ↑{ul_bitrate}Mbit/s").unwrap();
+        assert!(template.requires.contains(Variable::DlBitrate));
+        assert!(template.requires.contains(Variable::UlBitrate));
     }
 }

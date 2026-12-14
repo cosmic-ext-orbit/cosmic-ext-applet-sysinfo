@@ -1,8 +1,9 @@
 use std::fmt::Debug;
 
 use crate::template::Variable::{
-    CpuFrequency, CpuTemp, CpuUsage, DiskRead, DiskUsage, DiskUsed, DiskWrite, DlSpeed, GpuTemp,
-    GpuUsage, NpuFrequency, NpuUsage, PublicIpv4, PublicIpv6, RamUsage, UlSpeed, VramUsage,
+    CpuFrequency, CpuTemp, CpuUsage, DiskRead, DiskUsage, DiskUsed, DiskWrite, DlBitrate, DlSpeed,
+    GpuTemp, GpuUsage, NpuFrequency, NpuUsage, PublicIpv4, PublicIpv6, RamUsage, UlBitrate,
+    UlSpeed, VramUsage,
 };
 
 mod parse;
@@ -34,9 +35,11 @@ pub(crate) enum Variable {
     DiskUsed = 14,
     DiskUsage = 15,
     CpuFrequency = 16,
+    DlBitrate = 17,
+    UlBitrate = 18,
 }
 
-const ALL_VARIABLES: [Variable; 17] = [
+const ALL_VARIABLES: [Variable; 19] = [
     CpuUsage,
     RamUsage,
     CpuTemp,
@@ -44,6 +47,8 @@ const ALL_VARIABLES: [Variable; 17] = [
     GpuUsage,
     DlSpeed,
     UlSpeed,
+    DlBitrate,
+    UlBitrate,
     PublicIpv4,
     PublicIpv6,
     NpuUsage,
@@ -96,6 +101,8 @@ impl Debug for Requires {
                 GpuUsage => "gpu_usage",
                 DlSpeed => "dl_speed",
                 UlSpeed => "ul_speed",
+                DlBitrate => "dl_bitrate",
+                UlBitrate => "ul_bitrate",
                 PublicIpv4 => "pub_ipv4",
                 PublicIpv6 => "pub_ipv6",
                 NpuUsage => "npu_usage",

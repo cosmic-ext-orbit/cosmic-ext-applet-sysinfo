@@ -103,6 +103,14 @@ impl Template {
                 Some(s) => (format!("{s:4.1}").into(), None),
                 None => (" -.-".into(), None),
             },
+            Variable::DlBitrate => match data.download_speed {
+                Some(s) => (format!("{:>6.1}", s * 8.0).into(), None),
+                None => ("   -.-".into(), None),
+            },
+            Variable::UlBitrate => match data.upload_speed {
+                Some(s) => (format!("{:>6.1}", s * 8.0).into(), None),
+                None => ("   -.-".into(), None),
+            },
             Variable::PublicIpv4 => match &data.public_ipv4 {
                 Some(ip) => (ip.into(), None),
                 None => ("--".into(), None),

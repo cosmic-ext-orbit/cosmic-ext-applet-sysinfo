@@ -57,6 +57,8 @@ CPU {cpu_usage} RAM {ram_usage} ↓{dl_speed}M/s ↑{ul_speed}M/s
 | `{npu_frequency}` | NPU frequency MHz |`1600MHz` |
 | `{dl_speed}` | Download speed in MB/s (1 decimal) | `1.2` |
 | `{ul_speed}` | Upload speed in MB/s (1 decimal) | `0.5` |
+| `{dl_bitrate}` | Download speed in Mbit/s (1 decimal, fixed width) | `  9.6` |
+| `{ul_bitrate}` | Upload speed in Mbit/s (1 decimal, fixed width) | `  4.0` |
 | `{pub_ipv4}` | Public IPv4 address | `203.0.113.1` |
 | `{pub_ipv6}` | Public IPv6 address | `2001:db8::1` |
 | `{disk_read}` | Read activity of all disks in MB/s (1 decimal) | `34.5` |
