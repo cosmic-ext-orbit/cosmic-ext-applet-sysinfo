@@ -559,8 +559,10 @@ impl Data {
         let needs_cpu_frequency = requires.contains(Variable::CpuFrequency);
         let needs_cpu_temp = requires.contains(Variable::CpuTemp);
         let needs_ram = requires.contains(Variable::RamUsage);
-        let needs_download = requires.contains(Variable::DlSpeed);
-        let needs_upload = requires.contains(Variable::UlSpeed);
+        let needs_download =
+            requires.contains(Variable::DlMbytes) || requires.contains(Variable::DlMbits);
+        let needs_upload =
+            requires.contains(Variable::UlMbytes) || requires.contains(Variable::UlMbits);
         let needs_gpu_temp = requires.contains(Variable::GpuTemp);
         let needs_pub_ipv4 = requires.contains(Variable::PublicIpv4);
         let needs_pub_ipv6 = requires.contains(Variable::PublicIpv6);

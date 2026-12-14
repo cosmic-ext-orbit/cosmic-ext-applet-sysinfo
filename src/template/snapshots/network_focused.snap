@@ -1,6 +1,6 @@
 ---
 source: src/template/parse.rs
-expression: "parse(\"↓{dl_speed}M/s ↑{ul_speed}M/s | CPU {cpu_usage}\")"
+expression: "parse(\"↓{dl_mbytes}M/s ↑{ul_mbytes}M/s | CPU {cpu_usage}\")"
 ---
 Template {
     segments: [
@@ -8,13 +8,13 @@ Template {
             "↓",
         ),
         Variable(
-            DlSpeed,
+            DlMbytes,
         ),
         Literal(
             "M/s ↑",
         ),
         Variable(
-            UlSpeed,
+            UlMbytes,
         ),
         Literal(
             "M/s | CPU ",
@@ -25,7 +25,7 @@ Template {
     ],
     requires: {
         "cpu_usage",
-        "dl_speed",
-        "ul_speed",
+        "dl_mbytes",
+        "ul_mbytes",
     },
 }

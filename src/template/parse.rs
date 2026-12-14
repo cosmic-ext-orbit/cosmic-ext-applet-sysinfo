@@ -78,8 +78,14 @@ impl FromStr for Variable {
             "gpu_temp" => Ok(Self::GpuTemp),
             "gpu_usage" => Ok(Self::GpuUsage),
             "vram_usage" => Ok(Self::VramUsage),
-            "dl_speed" => Ok(Self::DlSpeed),
-            "ul_speed" => Ok(Self::UlSpeed),
+            "dl_mbytes" => Ok(Self::DlMbytes),
+            "ul_mbytes" => Ok(Self::UlMbytes),
+            "dl_mbits" => Ok(Self::DlMbits),
+            "ul_mbits" => Ok(Self::UlMbits),
+            // Deprecated alias, supported for now so templates written before
+            // the rename keep working. Prefer {dl_mbytes}/{ul_mbytes}.
+            "dl_speed" => Ok(Self::DlMbytes),
+            "ul_speed" => Ok(Self::UlMbytes),
             "pub_ipv4" => Ok(Self::PublicIpv4),
             "pub_ipv6" => Ok(Self::PublicIpv6),
             "npu_usage" => Ok(Self::NpuUsage),
@@ -119,7 +125,7 @@ mod test {
             insta::assert_debug_snapshot!(
                 "all_metrics_with_separators",
                 parse(
-                    "{gpu_temp} {gpu_usage} | {cpu_temp} {cpu_usage} | {ram_usage} | ↓{dl_speed} ↑{ul_speed} | {pub_ipv4} {pub_ipv6} | {disk_read} {disk_write} | {disk_used} {disk_usage}",
+                    "{gpu_temp} {gpu_usage} | {cpu_temp} {cpu_usage} | {ram_usage} | ↓{dl_mbytes} ↑{ul_mbytes} | {pub_ipv4} {pub_ipv6} | {disk_read} {disk_write} | {disk_used} {disk_usage}",
                 ),
             );
             insta::assert_debug_snapshot!(
@@ -132,7 +138,7 @@ mod test {
             );
             insta::assert_debug_snapshot!(
                 "network_focused",
-                parse("↓{dl_speed}M/s ↑{ul_speed}M/s | CPU {cpu_usage}")
+                parse("↓{dl_mbytes}M/s ↑{ul_mbytes}M/s | CPU {cpu_usage}")
             );
             insta::assert_debug_snapshot!("minimal", parse("{cpu_usage} {ram_usage}"));
             insta::assert_debug_snapshot!("temps_only", parse("CPU {cpu_temp} GPU {gpu_temp}"));
@@ -153,5 +159,19 @@ mod test {
     fn parse_cpu_frequency() {
         let template = Template::from_str("{cpu_frequency}").unwrap();
         assert!(template.requires.contains(Variable::CpuFrequency));
+    }
+
+    #[test]
+    fn parse_mbits() {
+        let template = Template::from_str("↓{dl_mbits}Mbit/s ↑{ul_mbits}Mbit/s").unwrap();
+        assert!(template.requires.contains(Variable::DlMbits));
+        assert!(template.requires.contains(Variable::UlMbits));
+    }
+
+    #[test]
+    fn parse_legacy_speed_names() {
+        let template = Template::from_str("{dl_speed} {ul_speed}").unwrap();
+        assert!(template.requires.contains(Variable::DlMbytes));
+        assert!(template.requires.contains(Variable::UlMbytes));
     }
 }

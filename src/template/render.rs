@@ -95,13 +95,21 @@ impl Template {
                 ),
                 None => ("--%".into(), None),
             },
-            Variable::DlSpeed => match data.download_speed {
+            Variable::DlMbytes => match data.download_speed {
                 Some(s) => (format!("{s:4.1}").into(), None),
                 None => (" -.-".into(), None),
             },
-            Variable::UlSpeed => match data.upload_speed {
+            Variable::UlMbytes => match data.upload_speed {
                 Some(s) => (format!("{s:4.1}").into(), None),
                 None => (" -.-".into(), None),
+            },
+            Variable::DlMbits => match data.download_speed {
+                Some(s) => (format!("{:>6.1}", s * 8.0).into(), None),
+                None => ("   -.-".into(), None),
+            },
+            Variable::UlMbits => match data.upload_speed {
+                Some(s) => (format!("{:>6.1}", s * 8.0).into(), None),
+                None => ("   -.-".into(), None),
             },
             Variable::PublicIpv4 => match &data.public_ipv4 {
                 Some(ip) => (ip.into(), None),

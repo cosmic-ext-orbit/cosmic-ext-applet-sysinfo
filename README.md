@@ -39,7 +39,7 @@ You can also put small reminders here
 ### Default template
 
 ```
-CPU {cpu_usage} RAM {ram_usage} ↓{dl_speed}M/s ↑{ul_speed}M/s
+CPU {cpu_usage} RAM {ram_usage} ↓{dl_mbytes}M/s ↑{ul_mbytes}M/s
 ```
 
 ### Available variables
@@ -55,8 +55,10 @@ CPU {cpu_usage} RAM {ram_usage} ↓{dl_speed}M/s ↑{ul_speed}M/s
 | `{vram_usage}` | GPU memory (VRAM) usage % | `9%` |
 | `{npu_usage}` | NPU usage % |`43%` |
 | `{npu_frequency}` | NPU frequency MHz |`1600MHz` |
-| `{dl_speed}` | Download speed in MB/s (1 decimal) | `1.2` |
-| `{ul_speed}` | Upload speed in MB/s (1 decimal) | `0.5` |
+| `{dl_mbytes}` | Download speed in MB/s (1 decimal) | `1.2` |
+| `{ul_mbytes}` | Upload speed in MB/s (1 decimal) | `0.5` |
+| `{dl_mbits}` | Download speed in Mbit/s (1 decimal, fixed width) | `  9.6` |
+| `{ul_mbits}` | Upload speed in Mbit/s (1 decimal, fixed width) | `  4.0` |
 | `{pub_ipv4}` | Public IPv4 address | `203.0.113.1` |
 | `{pub_ipv6}` | Public IPv6 address | `2001:db8::1` |
 | `{disk_read}` | Read activity of all disks in MB/s (1 decimal) | `34.5` |
@@ -66,13 +68,17 @@ CPU {cpu_usage} RAM {ram_usage} ↓{dl_speed}M/s ↑{ul_speed}M/s
 
 When a sensor is not available, it shows `--` (e.g. `--°C`, `--%`).
 
+Speed variable names spell out the unit: `{dl_mbytes}`/`{ul_mbytes}` are MB/s and
+`{dl_mbits}`/`{ul_mbits}` are Mbit/s. `{dl_speed}`/`{ul_speed}` are deprecated but still
+accepted as aliases for `{dl_mbytes}`/`{ul_mbytes}`.
+
 Use `{{` and `}}` for literal braces in your template.
 
 ### Example templates
 
 All metrics with separators:
 ```
-{gpu_temp} {gpu_usage} | {cpu_temp} {cpu_usage} | {ram_usage} | ↓{dl_speed} ↑{ul_speed} | {disk_read} {disk_write}
+{gpu_temp} {gpu_usage} | {cpu_temp} {cpu_usage} | {ram_usage} | ↓{dl_mbytes} ↑{ul_mbytes} | {disk_read} {disk_write}
 ```
 → `48°C 3% | 51°C 45% | 67% | ↓1.2 ↑0.5 | 34.5 10.8`
 
@@ -84,7 +90,7 @@ CPU {cpu_usage} {cpu_temp} | GPU {gpu_usage} {gpu_temp} | RAM {ram_usage}
 
 Network focused:
 ```
-↓{dl_speed}M/s ↑{ul_speed}M/s | CPU {cpu_usage}
+↓{dl_mbytes}M/s ↑{ul_mbytes}M/s | CPU {cpu_usage}
 ```
 → `↓1.2M/s ↑0.5M/s | CPU 45%`
 

@@ -1,7 +1,6 @@
 ---
 source: src/template/parse.rs
-assertion_line: 115
-expression: "parse(\"{gpu_temp} {gpu_usage} | {cpu_temp} {cpu_usage} | {ram_usage} | ↓{dl_speed} ↑{ul_speed} | {pub_ipv4} {pub_ipv6} | {disk_read} {disk_write}\",)"
+expression: "parse(\"{gpu_temp} {gpu_usage} | {cpu_temp} {cpu_usage} | {ram_usage} | ↓{dl_mbytes} ↑{ul_mbytes} | {pub_ipv4} {pub_ipv6} | {disk_read} {disk_write} | {disk_used} {disk_usage}\",)"
 ---
 Template {
     segments: [
@@ -36,13 +35,13 @@ Template {
             " | ↓",
         ),
         Variable(
-            DlSpeed,
+            DlMbytes,
         ),
         Literal(
             " ↑",
         ),
         Variable(
-            UlSpeed,
+            UlMbytes,
         ),
         Literal(
             " | ",
@@ -87,8 +86,8 @@ Template {
         "cpu_temp",
         "gpu_temp",
         "gpu_usage",
-        "dl_speed",
-        "ul_speed",
+        "dl_mbytes",
+        "ul_mbytes",
         "pub_ipv4",
         "pub_ipv6",
         "disk_read",

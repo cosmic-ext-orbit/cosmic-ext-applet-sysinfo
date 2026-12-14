@@ -9,7 +9,7 @@ pub(crate) const APP_ID: &str = "io.github.cosmic-utils.cosmic-ext-applet-sysinf
 /// Default display template. Used as the factory default and as the
 /// reset target when the user restores the template to its original state.
 pub(crate) const DEFAULT_TEMPLATE: &str =
-    "CPU {cpu_usage} RAM {ram_usage} ↓{dl_speed}M/s ↑{ul_speed}M/s";
+    "CPU {cpu_usage} RAM {ram_usage} ↓{dl_mbytes}M/s ↑{ul_mbytes}M/s";
 
 #[derive(Debug, Clone, CosmicConfigEntry)]
 pub(crate) struct SysInfoConfig {
@@ -22,8 +22,8 @@ pub(crate) struct SysInfoConfig {
     pub(crate) use_mono_font: bool,
     /// Template string controlling the applet display.
     /// Available variables: {cpu_usage}, {cpu_frequency}, {ram_usage}, {cpu_temp}, {gpu_temp}, {gpu_usage},
-    /// {vram_usage}, {npu_usage}, {npu_frequency}, {dl_speed}, {ul_speed}, {pub_ipv4},
-    /// {pub_ipv6}, {disk_read}, {disk_write}, {disk_used}, {disk_usage}
+    /// {vram_usage}, {npu_usage}, {npu_frequency}, {dl_mbytes}, {ul_mbytes}, {dl_mbits},
+    /// {ul_mbits}, {pub_ipv4}, {pub_ipv6}, {disk_read}, {disk_write}, {disk_used}, {disk_usage}
     pub(crate) template: String,
 }
 
