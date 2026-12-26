@@ -1,9 +1,9 @@
 use std::fmt::Debug;
 
 use crate::template::Variable::{
-    CpuFrequency, CpuTemp, CpuUsage, DiskRead, DiskUsage, DiskUsed, DiskWrite, DlMbits, DlMbytes,
-    GpuTemp, GpuUsage, NpuFrequency, NpuUsage, PublicIpv4, PublicIpv6, RamUsage, UlMbits, UlMbytes,
-    VramUsage,
+    CpuFrequency, CpuPower, CpuTemp, CpuUsage, DiskRead, DiskUsage, DiskUsed, DiskWrite, DlMbits,
+    DlMbytes, GpuPower, GpuTemp, GpuUsage, NpuFrequency, NpuUsage, PublicIpv4, PublicIpv6,
+    RamUsage, UlMbits, UlMbytes, VramUsage,
 };
 
 mod parse;
@@ -37,9 +37,11 @@ pub(crate) enum Variable {
     CpuFrequency = 16,
     DlMbits = 17,
     UlMbits = 18,
+    CpuPower = 19,
+    GpuPower = 20,
 }
 
-const ALL_VARIABLES: [Variable; 19] = [
+const ALL_VARIABLES: [Variable; 21] = [
     CpuUsage,
     RamUsage,
     CpuTemp,
@@ -59,6 +61,8 @@ const ALL_VARIABLES: [Variable; 19] = [
     DiskUsed,
     DiskUsage,
     CpuFrequency,
+    CpuPower,
+    GpuPower,
 ];
 
 impl Variable {
@@ -113,6 +117,8 @@ impl Debug for Requires {
                 DiskUsed => "disk_used",
                 DiskUsage => "disk_usage",
                 CpuFrequency => "cpu_frequency",
+                CpuPower => "cpu_power",
+                GpuPower => "gpu_power",
             })
             .collect();
 
