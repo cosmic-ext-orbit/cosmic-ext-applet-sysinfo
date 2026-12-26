@@ -635,8 +635,8 @@ impl Data {
                     down += iface.received();
                 }
             }
-            self.download_speed = needs_download.then(|| down as f64 / 1_000_000.0);
-            self.upload_speed = needs_upload.then(|| up as f64 / 1_000_000.0);
+            self.download_speed = needs_download.then_some(down as f64 / 1_000_000.0);
+            self.upload_speed = needs_upload.then_some(up as f64 / 1_000_000.0);
         } else {
             self.download_speed = None;
             self.upload_speed = None;
